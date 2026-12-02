@@ -96,7 +96,7 @@ def test_no_workspace_module_files():
     assert not present & WORKSPACE_MODULES
 
 def test_web_screens_have_no_workspace_routes_or_scripts():
-    for path in (ROOT / 'app' / 'static').iterdir():
+    for path in (p for p in (ROOT / 'app' / 'static').rglob('*') if p.is_file()):
         text = path.read_text()
         assert not [route for route in WORKSPACE_ROUTES if route.removeprefix('/api') in text], path
         assert not [script for script in WORKSPACE_SCRIPTS if script in text], path

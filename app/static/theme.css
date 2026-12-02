@@ -1,29 +1,59 @@
-/* Neutral surfaces leave green and red for meaningful signals. */
-:root,[data-theme="light"]{color-scheme:light;--bg:#f6f5f2;--surface:#ffffff;--ink:#182335;--muted:#58677c;--line:#dbe2eb;--accent:#087d61;--green:#087d61;--red:#bf3549;--nav:#edf1f7;--soft:#e6ebf2;--accent-soft:#e4f4ee;--red-soft:#fbe8ec;--shadow:0 5px 18px #23334b08}
-[data-theme="dark"]{color-scheme:dark;--bg:#121924;--surface:#1c2634;--ink:#edf2f8;--muted:#aebbd0;--line:#344359;--accent:#65d6b2;--green:#65d6b2;--red:#ff8998;--nav:#17202d;--soft:#263448;--accent-soft:#203d39;--red-soft:#462b39;--shadow:0 5px 18px #00000020}
-body{background:var(--bg);transition:background-color .22s ease,color .22s ease}
-.sidebar{border-right:1px solid var(--line)}
-nav a.active,nav a:hover,.avatar,.notice,.export-panel{background:var(--accent-soft)}
-.badge,.bar-track,.pipeline span{background:var(--soft)}
-.badge.green,.badge.blue{background:var(--accent-soft);color:var(--accent)}
+/* muniQuant corporate design (15 Nov 2026): brand blue on cream (light) or navy (dark), Helvetica for text,
+   TT Octosquares for the wordmark and large headlines. Green and red stay reserved for meaningful signals. */
+:root,[data-theme="light"]{color-scheme:light;--font-text:Helvetica,"Helvetica Neue",Arial,sans-serif;--font-display:"TT Octosquares","TTOctosquares",Helvetica,"Helvetica Neue",Arial,sans-serif;--bg:#f8f5ef;--surface:#ffffff;--nav:#f2eee6;--ink:#222a31;--heading:#101e3a;--muted:#646b72;--line:#e2ddd3;--accent:#144af8;--accent-fill:#144af8;--on-accent:#ffffff;--accent-soft:#e2edff;--sky:#c0ddff;--green:#0b7a55;--green-soft:#e1f3ea;--red:#c42b3c;--red-soft:#fbe7ea;--soft:#efebe3;--shadow:none}
+[data-theme="dark"]{color-scheme:dark;--bg:#101e3a;--surface:#152647;--nav:#0c1731;--ink:#f8f5ef;--heading:#ffffff;--muted:#9ca2a8;--line:#263a63;--accent:#c0ddff;--accent-fill:#144af8;--on-accent:#ffffff;--accent-soft:#1c3369;--sky:#c0ddff;--green:#5bd6a2;--green-soft:#17393f;--red:#ff8e99;--red-soft:#4a2340;--soft:#1b2e57;--shadow:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-text);transition:background-color .22s ease,color .22s ease}
+
+/* Brand: logo mark and wordmark, as in the deck header. The wordmark is a mask so it takes the text colour. */
+.brand{gap:11px;color:var(--heading)}
+.brand-logo{display:block;width:40px;height:auto;flex:none}
+.brand-name{display:grid;gap:8px}
+.brand-wordmark{display:block;width:126px;height:15px;background:currentColor;-webkit-mask:url(/static/brand/wordmark.svg) left top/contain no-repeat;mask:url(/static/brand/wordmark.svg) left top/contain no-repeat}
+.brand small{margin:0;font-size:8px;letter-spacing:1.7px;color:var(--muted)}
+
+/* Display type for large, concise text; Helvetica Medium/Bold for subheadings. */
+h1{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.04;color:var(--heading)}
+h2,h3,.name-button{color:var(--heading)}
+h2{font-weight:700}
+.eyebrow,.workspace-label,footer{font-family:var(--font-display);font-weight:700}
+.eyebrow{color:var(--accent);letter-spacing:1.6px}
+.workspace-label span{color:var(--accent)}
+.stat strong{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em;color:var(--heading)}
+
+/* Flat surfaces with hairline rules, as in the deck. */
+.sidebar{background:var(--nav);border-right:1px solid var(--line)}
+header{background:var(--surface)}
+.card,.stat{box-shadow:var(--shadow);border-radius:4px}
+.card-head{background:var(--surface)}
+nav a{border-radius:3px;transition:background-color .18s ease,color .18s ease}
+nav a.active{background:var(--accent-soft);color:var(--heading);border-left-color:var(--accent)}
+nav a:hover{background:var(--accent-soft);color:var(--heading)}
+.notice,.export-panel{background:var(--accent-soft)}
+.export-panel h3{color:var(--accent)}
+.avatar{background:var(--accent-fill);color:var(--on-accent);border-radius:6px}
+.status-dot{border-radius:2px}
+.badge{border-radius:3px;background:var(--soft);color:var(--muted);font-weight:600}
+.badge.blue{background:var(--accent-soft);color:var(--accent)}
+.badge.green{background:var(--green-soft);color:var(--green)}
 .badge.amber,.badge.red{background:var(--red-soft);color:var(--red)}
-.card,.stat{box-shadow:var(--shadow);border-radius:12px}
-.card-head{background:color-mix(in srgb,var(--surface) 92%,var(--soft))}
-.btn{border-radius:8px;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
-.btn.primary{color:var(--surface)}
-[data-theme="dark"] .btn.primary{color:#142b25}
-.btn:hover{filter:none;box-shadow:0 3px 10px #23334b18;transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-nav a{transition:background-color .18s ease,color .18s ease,transform .18s ease}
-nav a:hover{transform:translateX(2px)}
+.bar-track,.pipeline span{background:var(--soft)}
+.bar{background:var(--accent-fill)}
+[data-theme="dark"] .bar{background:var(--accent)}
+.btn{border-radius:3px;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.btn:hover{filter:none;border-color:var(--accent);color:var(--heading)}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent);font-weight:700}
+.btn.primary:hover{background:var(--heading);border-color:var(--heading);color:var(--bg)}
 tbody tr{transition:background-color .15s ease}tbody tr:hover{background:var(--soft)}
+input,select,textarea{border-radius:3px}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-::selection{background:var(--accent-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent)}
+::selection{background:var(--sky);color:#101e3a}
+dialog{border-radius:6px}
+#toast{border:1px solid var(--line);border-left:3px solid var(--accent-fill)}
 .theme-toggle{min-width:108px}
 .page-arriving{animation:page-arrive .28s ease-out}
 dialog[open]{animation:dialog-arrive .2s ease-out}
 @keyframes page-arrive{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes dialog-arrive{from{opacity:.5;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.btn:hover,nav a:hover{transform:none}}
-@media(max-width:760px){.theme-toggle{min-width:92px}header .breadcrumb{display:none}.header-right{gap:5px}}
-
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.theme-toggle{min-width:92px}header .breadcrumb{display:none}.header-right{gap:5px}.brand-logo{width:34px}.brand-wordmark{width:110px;height:13px}}
